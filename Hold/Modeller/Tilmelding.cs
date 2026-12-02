@@ -16,6 +16,4 @@ public class Tilmelding
     public TilmeldingStatus Status { get; set; }
 
     public int? VentelistePlacering { get; set; }
-
-    public Hold Hold { get; set; } = null!;
 }

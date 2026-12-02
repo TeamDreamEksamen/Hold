@@ -4,7 +4,7 @@ namespace Hold.Modeller;
 
 public enum TilmeldingStatus
 {
-    Booked = 1,
+    Tilmeldt = 1,
     Venteliste = 2,
     Afmeldt = 3
 }

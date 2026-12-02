@@ -20,7 +20,4 @@ public class Hold
     public DateTime SlutTid { get; set; }
 
     public int Kapacitet { get; set; }
-
-    public ICollection<Tilmelding> Tilmeldinger { get; set; }
-        = new List<Tilmelding>(); 
 }
