@@ -4,20 +4,11 @@
     <projectFile profileName="http">Hold/Hold.csproj</projectFile>
     <projectFile profileName="https">Hold/Hold.csproj</projectFile>
   </component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="12ae8c31-cc84-45fb-bc01-9f98bca890d2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Hold.sln" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Hold/Controllers/WeatherForecastController.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Hold/Hold.csproj" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Hold/Hold.http" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Hold/Program.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Hold/Properties/launchSettings.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Hold/WeatherForecast.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Hold/appsettings.Development.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Hold/appsettings.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/global.json" afterDir="false" />
-    </list>
+    <list default="true" id="12ae8c31-cc84-45fb-bc01-9f98bca890d2" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -26,6 +17,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "sophkiesbye"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/sophkiesbye/Hold.git",
+    "accountId": "aa66362f-9e48-4f4b-afcb-d38100feb47c"
+  }
+}]]></component>
   <component name="ProjectColorInfo"><![CDATA[{
   "customColor": "",
   "associatedIndex": 7
@@ -39,8 +42,14 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "preferences.lookFeel",
     "vue.rearranger.settings.migration": "true"
   }
@@ -86,7 +95,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1796199409067</updated>
-      <workItem from="1796199410486" duration="84000" />
+      <workItem from="1796199410486" duration="921000" />
     </task>
     <servers />
   </component>
