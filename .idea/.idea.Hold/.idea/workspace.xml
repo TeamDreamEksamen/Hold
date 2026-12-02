@@ -8,7 +8,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="12ae8c31-cc84-45fb-bc01-9f98bca890d2" name="Changes" comment="" />
+    <list default="true" id="12ae8c31-cc84-45fb-bc01-9f98bca890d2" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Hold/DTOer/AfmeldingRequestDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Hold/DTOer/BookingRequestDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Hold/DTOer/BookingResponseDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Hold/DTOer/HoldDetaljerDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Hold/DTOer/HoldOversigtDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Hold/DTOer/MineHoldDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Hold/DTOer/VentelisteDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Hold/Modeller/Hold.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Hold/Modeller/HoldType.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Hold/Modeller/Tilmelding.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Hold/Modeller/TilmeldingStatus.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Hold/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Hold/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -23,37 +36,56 @@
     &quot;assignee&quot;: &quot;sophkiesbye&quot;
   }
 }</component>
+  <component name="GithubDefaultAccount">
+    <option name="defaultAccountId" value="aa66362f-9e48-4f4b-afcb-d38100feb47c" />
+  </component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/sophkiesbye/Hold.git&quot;,
     &quot;accountId&quot;: &quot;aa66362f-9e48-4f4b-afcb-d38100feb47c&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Hold/DTOer/AfmeldingRequestDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Hold/DTOer/BookingRequestDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Hold/DTOer/BookingResponseDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Hold/DTOer/HoldDetaljerDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Hold/DTOer/HoldOversigtDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Hold/DTOer/MineHoldDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Hold/DTOer/VentelisteDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Hold/Modeller/Hold.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Hold/Modeller/HoldType.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Hold/Modeller/Tilmelding.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Hold/Modeller/TilmeldingStatus.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 7
 }</component>
   <component name="ProjectId" id="3MuTMh7ZRBwcwQaqK8UmgaHXkGb" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "feature/domain-model",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected=".NET Launch Settings Profile.Hold: http">
     <configuration name="Hold: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/Hold/Hold.csproj" />
@@ -96,6 +128,7 @@
       <option name="presentableId" value="Default" />
       <updated>1796199409067</updated>
       <workItem from="1796199410486" duration="921000" />
+      <workItem from="1796202932382" duration="3316000" />
     </task>
     <servers />
   </component>
