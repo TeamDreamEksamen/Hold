@@ -4,9 +4,8 @@ using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 using Hold.Repositories;
 
-// Skal registreres FØR første kald til databasen.
-// Fortæller driveren at Guid gemmes i det standardformat (UUID), så alle
-// i gruppen (og andre sprog/værktøjer) læser de samme værdier.
+
+// Fortæller driveren at Guid gemmes i det standardformat 
 BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,13 +26,10 @@ builder.Services.AddSingleton<IMongoClient>(_ => new MongoClient(connectionStrin
 builder.Services.AddSingleton<IMongoDatabase>(sp =>
     sp.GetRequiredService<IMongoClient>().GetDatabase(databaseName));
 
-// Repositoriet er stateless og bruger kun den thread-safe database -> Singleton er fint.
+
 builder.Services.AddSingleton<IHoldRepository, HoldRepository>();
 
-// Her tilføjes også dit servicelag, når det er klar, fx:
-// builder.Services.AddScoped<IHoldService, HoldService>();
 
-// --- Eksisterende opsætning ---
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
