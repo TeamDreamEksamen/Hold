@@ -2,7 +2,7 @@ using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
-using Hold.Repositories;
+using HoldMicroservice.Repositories;
 
 
 // Fortæller driveren at Guid gemmes i det standardformat 

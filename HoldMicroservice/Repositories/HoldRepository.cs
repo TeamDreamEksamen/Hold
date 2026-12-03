@@ -5,19 +5,19 @@ namespace HoldMicroservice.Repositories;
 
 public class HoldRepository : IHoldRepository
 {
-    private readonly IMongoCollection<HoldMicroservice> _holdCollection;
+    private readonly IMongoCollection<Hold> _holdCollection;
     private readonly IMongoCollection<Tilmelding> _tilmeldingCollection;
-
+    
     public HoldRepository(IMongoDatabase database)
     {
-        _holdCollection = database.GetCollection<HoldMicroservice>("holds");
+        _holdCollection = database.GetCollection<Hold>("holds");
 
         _tilmeldingCollection =
-            database.GetCollection<Tilmelding>("tilmeldinger");
+        database.GetCollection<Tilmelding>("tilmeldinger");
     }
 
     // Henter alle hold
-    public async Task<List<HoldMicroservice>> GetAlleHoldAsync()
+    public async Task<List<Hold>> GetAlleHoldAsync()
     {
         return await _holdCollection
             .Find(_ => true)
@@ -25,7 +25,7 @@ public class HoldRepository : IHoldRepository
     }
 
     // Henter et bestemt hold
-    public async Task<HoldMicroservice?> GetHoldByIdAsync(Guid holdId)
+    public async Task<Hold?> GetHoldByIdAsync(Guid holdId)
     {
         return await _holdCollection
             .Find(h => h.HoldId == holdId)

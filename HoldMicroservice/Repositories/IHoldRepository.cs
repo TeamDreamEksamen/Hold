@@ -5,9 +5,9 @@ namespace HoldMicroservice.Repositories;
 public interface IHoldRepository
 {
     // HoldMicroservice
-    Task<List<HoldMicroservice>> GetAlleHoldAsync();
+    Task<List<Hold>> GetAlleHoldAsync();
 
-    Task<HoldMicroservice?> GetHoldByIdAsync(Guid holdId);
+    Task<Hold?> GetHoldByIdAsync(Guid holdId);
 
     // Tilmeldinger
     Task<List<Tilmelding>> GetTilmeldingerByHoldAsync(
