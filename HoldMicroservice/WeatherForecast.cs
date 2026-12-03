@@ -1,4 +1,4 @@
-namespace Hold;
+namespace HoldMicroservice;
 
 public class WeatherForecast
 {
