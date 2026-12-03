@@ -1,7 +1,7 @@
 // Repræsenterer en medlems tilmelding til et hold.
 //Anvendes til både bookinger, ventelistepladser og afmeldinger gennem tilmeldingens status.
 
-namespace Hold.Modeller;
+namespace HoldMicroservice.Modeller;
 
 public class Tilmelding
 {

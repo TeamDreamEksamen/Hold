@@ -1,8 +1,8 @@
-using Hold.Modeller;
-using Hold.DTOer;
-using Hold.Repositories;
+using HoldMicroservice.DTOer;
+using HoldMicroservice.Modeller;
+using HoldMicroservice.Repositories;
 
-namespace Hold.Service;
+namespace HoldMicroservice.Service;
 
 public class HoldService : IHoldService
 {
@@ -42,6 +42,33 @@ public class HoldService : IHoldService
         }
 
         return resultat;
+    }
+    
+    // Henter detaljer om et bestemt hold
+    public async Task<HoldDetaljerDto?> GetHoldByIdAsync(Guid holdId)
+    {
+        var hold = await _repository.GetHoldByIdAsync(holdId);
+
+        if (hold == null)
+            return null;
+
+        var tilmeldinger =
+            await _repository.GetTilmeldingerByHoldAsync(holdId);
+
+        var antalDeltagere = tilmeldinger.Count(
+            t => t.Status == TilmeldingStatus.Tilmeldt);
+
+        return new HoldDetaljerDto(
+            hold.HoldId,
+            hold.HoldNavn,
+            hold.HoldType,
+            hold.TraenerId,
+            hold.FitnessCenterId,
+            hold.StartTid,
+            hold.SlutTid,
+            hold.Kapacitet,
+            antalDeltagere
+        );
     }
     
     

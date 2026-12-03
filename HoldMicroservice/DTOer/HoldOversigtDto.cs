@@ -1,8 +1,8 @@
 // Indeholder de oplysninger, der vises i den generelle holdoversigt for medlemmer.
 
-using Hold.Modeller;
+using HoldMicroservice.Modeller;
 
-namespace Hold.DTOer;
+namespace HoldMicroservice.DTOer;
 
 public record HoldOversigtDto
 (

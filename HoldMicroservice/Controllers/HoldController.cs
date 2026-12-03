@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Hold.Service;
-using Hold.DTOer;
+using HoldMicroservice.DTOer;
+using HoldMicroservice.Service;
 
-namespace Hold.Controllers;
+namespace HoldMicroservice.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

@@ -1,6 +1,6 @@
 // Angiver den aktuelle status for en tilmelding, eksempelvis booket, venteliste eller afmeldt.
 
-namespace Hold.Modeller;
+namespace HoldMicroservice.Modeller;
 
 public enum TilmeldingStatus
 {

@@ -1,6 +1,6 @@
 // Angiver de forskellige typer af træningshold, som fitnesscentret tilbyder.
 
-namespace Hold.Modeller;
+namespace HoldMicroservice.Modeller;
 
 public enum HoldType
 {

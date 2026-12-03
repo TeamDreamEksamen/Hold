@@ -1,8 +1,8 @@
 // Indeholder oplysninger om den indloggede brugers egne holdtilmeldinger og deres aktuelle status.
 
-using Hold.Modeller;
+using HoldMicroservice.Modeller;
 
-namespace Hold.DTOer;
+namespace HoldMicroservice.DTOer;
 
 public record MineHoldDto
 (

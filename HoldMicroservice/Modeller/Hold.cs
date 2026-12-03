@@ -1,7 +1,7 @@
 //Repræsenterer et træningshold, som medlemmer kan tilmelde sig.
 //Indeholder information om holdtype, træner, tidspunkt, kapacitet og tilhørende tilmeldinger.
 
-namespace Hold.Modeller;
+namespace HoldMicroservice.Modeller;
 
 public class Hold
 {

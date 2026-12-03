@@ -1,6 +1,6 @@
-using Hold.DTOer;
+using HoldMicroservice.DTOer;
 
-namespace Hold.Service;
+namespace HoldMicroservice.Service;
 
 public interface IHoldService
 {

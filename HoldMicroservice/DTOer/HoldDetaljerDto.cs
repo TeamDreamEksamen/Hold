@@ -1,8 +1,8 @@
 // Indeholder detaljerede oplysninger om et specifikt hold, herunder tidspunkt, træner og kapacitet.
 
-using Hold.Modeller;
+using HoldMicroservice.Modeller;
 
-namespace Hold.DTOer;
+namespace HoldMicroservice.DTOer;
 
 public record HoldDetaljerDto
 (

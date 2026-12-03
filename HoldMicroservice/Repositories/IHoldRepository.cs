@@ -1,13 +1,13 @@
-using Hold.Modeller;
+using HoldMicroservice.Modeller;
 
-namespace Hold.Repositories;
+namespace HoldMicroservice.Repositories;
 
 public interface IHoldRepository
 {
-    // Hold
-    Task<List<Hold>> GetAlleHoldAsync();
+    // HoldMicroservice
+    Task<List<HoldMicroservice>> GetAlleHoldAsync();
 
-    Task<Hold?> GetHoldByIdAsync(Guid holdId);
+    Task<HoldMicroservice?> GetHoldByIdAsync(Guid holdId);
 
     // Tilmeldinger
     Task<List<Tilmelding>> GetTilmeldingerByHoldAsync(

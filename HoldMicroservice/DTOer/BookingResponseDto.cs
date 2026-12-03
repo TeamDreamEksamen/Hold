@@ -1,8 +1,8 @@
 // Returnerer resultatet af en bookingforespørgsel, herunder bookingstatus og eventuel ventelisteplacering.
 
-using Hold.Modeller;
+using HoldMicroservice.Modeller;
 
-namespace Hold.DTOer;
+namespace HoldMicroservice.DTOer;
 
 public record BookingResponseDto
 (
