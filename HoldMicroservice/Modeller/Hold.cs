@@ -1,10 +1,15 @@
 //Repræsenterer et træningshold, som medlemmer kan tilmelde sig.
 //Indeholder information om holdtype, træner, tidspunkt, kapacitet og tilhørende tilmeldinger.
 
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
+
 namespace HoldMicroservice.Modeller;
 
 public class Hold
 {
+    [BsonId]
+    [BsonRepresentation(BsonType.String)]
     public Guid HoldId { get; set; }
 
     public string HoldNavn { get; set; } = string.Empty;

@@ -7,7 +7,7 @@ public class HoldRepository : IHoldRepository
 {
     private readonly IMongoCollection<Hold> _holdCollection;
     private readonly IMongoCollection<Tilmelding> _tilmeldingCollection;
-    
+   
     public HoldRepository(IMongoDatabase database)
     {
         _holdCollection = database.GetCollection<Hold>("holds");
