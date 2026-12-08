@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HoldMicroservice", "HoldMicroservice\HoldMicroservice.csproj", "{2D503C6C-2897-42D0-89A8-07330F98C71F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HoldMicroservice.Tests", "HoldMicroservice.Tests\HoldMicroservice.Tests.csproj", "{8A344237-F0E9-433C-9568-9E70717DEAB4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{2D503C6C-2897-42D0-89A8-07330F98C71F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2D503C6C-2897-42D0-89A8-07330F98C71F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2D503C6C-2897-42D0-89A8-07330F98C71F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
