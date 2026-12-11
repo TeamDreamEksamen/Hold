@@ -193,6 +193,7 @@ public class HoldService : IHoldService
         }
         else
         {
+            //Sender en besked om status = afmeldt
             await _producer.PublishAsync(new Afmeldt(holdId, medlemId), "hold-events", "hold.Afmeldt");
         }
 
