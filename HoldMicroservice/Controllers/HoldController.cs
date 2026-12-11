@@ -52,14 +52,13 @@ public class HoldController : ControllerBase
     }
     
     //booker den indloggede bruger på et hold.
-    //[Authorize]
+    [Authorize]
     [HttpPost("book")]
     public async Task<ActionResult<BookingResponseDto>> BookHold(
         BookingRequestDto request)
     {
-       /* var medlemId = Guid.Parse(
-            User.FindFirst("sub")!.Value); */
-       var medlemId =  Guid.NewGuid();
+        var medlemId = Guid.Parse(
+            User.FindFirst("sub")!.Value); 
         var resultat =
             await _holdService.BookHoldAsync(
                 medlemId,
