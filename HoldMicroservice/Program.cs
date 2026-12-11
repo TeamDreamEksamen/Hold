@@ -30,18 +30,6 @@ IManagement management = connection.Management();
 IQueueSpecification queue = management.Queue("HoldQueue").Type(QueueType.QUORUM);
 await queue.DeclareAsync();
 
-//Opretter et topic til køen for hold.
-//Binder "HoldQueue" til besked exchangen, så den modtager alle beskeder med routing key "hold.*"
-await management.Exchange("hold-events")
-    .Type(ExchangeType.TOPIC)
-    .DeclareAsync();
-
-await management.Binding()
-    .SourceExchange("hold-events")
-    .DestinationQueue("HoldQueue")
-    .Key("hold.*")
-    .BindAsync();
-
 
 builder.Services.AddSingleton(connection);
 builder.Services.AddSingleton<IRabbitMQProducer, RabbitMQProducer>();
