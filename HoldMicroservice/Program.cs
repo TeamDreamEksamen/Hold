@@ -1,8 +1,10 @@
+using HoldMicroservice.Data;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 using HoldMicroservice.Repositories;
+using HoldMicroservice.Service;
 
 
 // Fortæller driveren at Guid gemmes i det standardformat 
@@ -28,12 +30,22 @@ builder.Services.AddSingleton<IMongoDatabase>(sp =>
 
 
 builder.Services.AddSingleton<IHoldRepository, HoldRepository>();
+builder.Services.AddSingleton<IHoldService, HoldService>();
 
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var database = scope.ServiceProvider.GetRequiredService<IMongoDatabase>();
+
+    var seeder = new DataSeeder(database);
+
+    await seeder.SeedAsync();
+}
 
 if (app.Environment.IsDevelopment())
 {
