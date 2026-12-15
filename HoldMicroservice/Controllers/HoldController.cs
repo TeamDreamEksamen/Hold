@@ -10,10 +10,17 @@ namespace HoldMicroservice.Controllers;
 public class HoldController : ControllerBase
 {
     private readonly IHoldService _holdService;
+    private readonly ILogger<HoldController> _logger;
 
-    public HoldController(IHoldService holdService)
+    public HoldController(IHoldService holdService,  ILogger<HoldController> logger)
     {
         _holdService = holdService;
+        _logger = logger;
+        
+        var hostName = System.Net.Dns.GetHostName();
+        var ips = System.Net.Dns.GetHostAddresses(hostName);
+        var ipAddr = ips.First().MapToIPv4().ToString();
+        _logger.LogInformation(1, $"HoldMicroService svarer fra: {ipAddr}");
     }
     
     //henter en oversigt over alle tilgængelige hold.
@@ -21,7 +28,7 @@ public class HoldController : ControllerBase
     public async Task<ActionResult<IEnumerable<HoldOversigtDto>>> GetAlleHold()
     {
         var hold = await _holdService.GetAlleHoldAsync();
-
+        _logger.LogInformation($"Henter alle hold fra HoldService");
         return Ok(hold);
     }
     
@@ -32,8 +39,12 @@ public class HoldController : ControllerBase
         var hold = await _holdService.GetHoldByIdAsync(holdId);
 
         if (hold == null)
+        {
+            _logger.LogWarning($"Hold med Id: {holdId} blev ikke fundet");
             return NotFound();
-
+        }
+            
+        _logger.LogInformation($"Henter hold med Id: {holdId}");
         return Ok(hold);
     }
     
@@ -47,7 +58,8 @@ public class HoldController : ControllerBase
 
         var mineHold =
             await _holdService.GetMineHoldAsync(medlemId);
-
+        
+        _logger.LogInformation($"Henter alle hold udfra medlemsId: {medlemId}");
         return Ok(mineHold);
     }
     
@@ -63,7 +75,8 @@ public class HoldController : ControllerBase
             await _holdService.BookHoldAsync(
                 medlemId,
                 request.HoldId);
-
+        
+        _logger.LogInformation($"Booker medlem med Id: {medlemId} til hold med Id: {resultat.HoldId}");
         return Ok(resultat);
     }
     
@@ -78,7 +91,8 @@ public class HoldController : ControllerBase
         await _holdService.AfmeldHoldAsync(
             medlemId,
             holdId);
-
+        
+        _logger.LogInformation($"Afmelder medlem med Id: {medlemId} fra hold med Id: {holdId}");
         return NoContent();
     }
 }
