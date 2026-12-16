@@ -1,16 +1,20 @@
 using HoldMicroservice.DTOer;
 using HoldMicroservice.Modeller;
 using HoldMicroservice.Repositories;
+using HoldMicroservice.MessageProducer;
+using HoldMicroservice.MessageEvents;
 
 namespace HoldMicroservice.Service;
 
 public class HoldService : IHoldService
 {
     private readonly IHoldRepository _repository;
+    private readonly IRabbitMQProducer _producer;
 
-    public HoldService(IHoldRepository repository)
+    public HoldService(IHoldRepository repository, IRabbitMQProducer producer)
     {
         _repository = repository;
+        _producer = producer;
     }
     
     //henter alle hold
@@ -146,10 +150,10 @@ public class HoldService : IHoldService
         else
         {
             status = TilmeldingStatus.Venteliste;
-
+            
             var venteliste = tilmeldinger
                 .Where(t => t.Status == TilmeldingStatus.Venteliste);
-
+            
             ventelistePlacering = venteliste.Any()
                 ? venteliste.Max(t => t.VentelistePlacering ?? 0) + 1
                 : 1;
@@ -160,6 +164,7 @@ public class HoldService : IHoldService
             TilmeldingsId = Guid.NewGuid(),
             HoldId = holdId,
             MedlemId = medlemId
+            
         };
 
         tilmelding.Status = status;
@@ -173,6 +178,23 @@ public class HoldService : IHoldService
         else
         {
             await _repository.UpdateTilmeldingAsync(tilmelding);
+        }
+
+        if (status == TilmeldingStatus.Tilmeldt)
+        {
+            //RabbitMQ producer metode kaldes og besked sendes til medlemskabService
+            //Sender tilmeldt besked til medlem
+            await _producer.PublishAsync(new HoldTilmeldt(holdId, medlemId), "hold-events", "hold.Tilmeldt"); 
+        }
+        else if (status == TilmeldingStatus.Venteliste)
+        {
+            //Sender en besked om status = venteliste
+            await _producer.PublishAsync(new SatPaaVenteliste(holdId, medlemId), "hold-events", "hold.SatPaaVenteliste"); 
+        }
+        else
+        {
+            //Sender en besked om status = afmeldt
+            await _producer.PublishAsync(new Afmeldt(holdId, medlemId), "hold-events", "hold.Afmeldt");
         }
 
         return new BookingResponseDto(
