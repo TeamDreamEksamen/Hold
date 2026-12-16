@@ -3,7 +3,7 @@ using HoldMicroservice.Repositories;
 using HoldMicroservice.Service;
 using Moq;
 
-namespace HoldMicroservice.Tests;
+namespace HoldMicroservice.Test;
 
 // Unit tests af HoldService. Repository mockes med Moq,
 // så vi kun tester forretningslogikken i service-laget.
