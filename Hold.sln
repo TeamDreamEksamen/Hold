@@ -26,7 +26,6 @@ Global
 		{2D503C6C-2897-42D0-89A8-07330F98C71F}.Release|x64.Build.0 = Release|Any CPU
 		{2D503C6C-2897-42D0-89A8-07330F98C71F}.Release|x86.ActiveCfg = Release|Any CPU
 		{2D503C6C-2897-42D0-89A8-07330F98C71F}.Release|x86.Build.0 = Release|Any CPU
-<<<<<<< Updated upstream
 		{7FC0394D-6F7B-4A22-8AF4-5F56F7737079}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{7FC0394D-6F7B-4A22-8AF4-5F56F7737079}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7FC0394D-6F7B-4A22-8AF4-5F56F7737079}.Debug|x64.ActiveCfg = Debug|Any CPU
@@ -39,20 +38,6 @@ Global
 		{7FC0394D-6F7B-4A22-8AF4-5F56F7737079}.Release|x64.Build.0 = Release|Any CPU
 		{7FC0394D-6F7B-4A22-8AF4-5F56F7737079}.Release|x86.ActiveCfg = Release|Any CPU
 		{7FC0394D-6F7B-4A22-8AF4-5F56F7737079}.Release|x86.Build.0 = Release|Any CPU
-=======
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Debug|x64.Build.0 = Debug|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Debug|x86.Build.0 = Debug|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Release|x64.ActiveCfg = Release|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Release|x64.Build.0 = Release|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Release|x86.ActiveCfg = Release|Any CPU
-		{8A344237-F0E9-433C-9568-9E70717DEAB4}.Release|x86.Build.0 = Release|Any CPU
->>>>>>> Stashed changes
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
