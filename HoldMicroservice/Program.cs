@@ -5,6 +5,9 @@ using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 using HoldMicroservice.Repositories;
 using HoldMicroservice.Service;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 
 // Fortæller driveren at Guid gemmes i det standardformat 
@@ -12,6 +15,46 @@ BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard
 
 var builder = WebApplication.CreateBuilder(args);
 
+// JWT Authentication
+var jwtKey = builder.Configuration["JwtSettings:Key"]
+             ?? throw new InvalidOperationException(
+                 "JwtSettings:Key mangler");
+
+if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
+{
+    throw new InvalidOperationException(
+        "JWT-nøglen skal være mindst 32 bytes");
+}
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false;
+
+        options.TokenValidationParameters =
+            new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = "FitLife.Identity",
+
+                ValidateAudience = true,
+                ValidAudience = "FitLife",
+
+                ValidateLifetime = true,
+                ClockSkew = TimeSpan.Zero,
+
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey =
+                    new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(jwtKey)),
+
+                RoleClaimType = "role",
+                NameClaimType = "name"
+            };
+    });
+
+builder.Services.AddAuthorization();
 
 // Henter værdierne fra appsettings.json 
 // "MongoDb:ConnectionString" svarer til sektionen "MongoDb" -> nøglen "ConnectionString".
@@ -53,6 +96,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
