@@ -5,6 +5,7 @@ using HoldMicroservice.Service;
 
 namespace HoldMicroservice.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class HoldController : ControllerBase
@@ -24,6 +25,7 @@ public class HoldController : ControllerBase
     }
     
     //henter en oversigt over alle tilgængelige hold.
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<HoldOversigtDto>>> GetAlleHold()
     {
@@ -33,6 +35,7 @@ public class HoldController : ControllerBase
     }
     
     //henter detaljer for et specifikt hold.
+    [AllowAnonymous]
     [HttpGet("{holdId:guid}")]
     public async Task<ActionResult<HoldDetaljerDto>> GetHold(Guid holdId)
     {
@@ -53,8 +56,12 @@ public class HoldController : ControllerBase
     [HttpGet("mine-hold")]
     public async Task<ActionResult<IEnumerable<MineHoldDto>>> GetMineHold()
     {
-        var medlemId = Guid.Parse(
-            User.FindFirst("sub")!.Value);
+        var medlemIdClaim = User.FindFirst("MedlemId")?.Value;
+
+        if (!Guid.TryParse(medlemIdClaim, out var medlemId))
+        {
+            return Forbid();
+        }
 
         var mineHold =
             await _holdService.GetMineHoldAsync(medlemId);
@@ -69,8 +76,13 @@ public class HoldController : ControllerBase
     public async Task<ActionResult<BookingResponseDto>> BookHold(
         BookingRequestDto request)
     {
-        var medlemId = Guid.Parse(
-            User.FindFirst("sub")!.Value); 
+        var medlemIdClaim = User.FindFirst("MedlemId")?.Value;
+
+        if (!Guid.TryParse(medlemIdClaim, out var medlemId))
+        {
+            return Forbid();
+        }
+        
         var resultat =
             await _holdService.BookHoldAsync(
                 medlemId,
@@ -85,8 +97,12 @@ public class HoldController : ControllerBase
     [HttpDelete("{holdId:guid}/afmeld")]
     public async Task<IActionResult> AfmeldHold(Guid holdId)
     {
-        var medlemId = Guid.Parse(
-            User.FindFirst("sub")!.Value);
+        var medlemIdClaim = User.FindFirst("MedlemId")?.Value;
+
+        if (!Guid.TryParse(medlemIdClaim, out var medlemId))
+        {
+            return Forbid();
+        }
 
         await _holdService.AfmeldHoldAsync(
             medlemId,
