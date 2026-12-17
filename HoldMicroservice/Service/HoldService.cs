@@ -47,7 +47,19 @@ public class HoldService : IHoldService
 
         return resultat;
     }
-    
+
+    public async Task<List<Hold>> GetHoldFiltreretAsync(HoldType? holdType)
+    {
+        var hold = await _repository.GetAlleHoldAsync();
+        if (holdType.HasValue)
+        {
+            return hold.Where(h => h.HoldType == holdType.Value).ToList();
+        }
+
+        return hold;
+    }
+
+
     // Henter detaljer om et bestemt hold
     public async Task<HoldDetaljerDto?> GetHoldByIdAsync(Guid holdId)
     {

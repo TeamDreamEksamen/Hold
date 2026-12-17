@@ -1,0 +1,7 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=0c729c94_002D1c74_002D4a80_002Da7e7_002D60dad41c568b/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="GetHoldFilteredAsync_NonFiltered" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::76FE07F5-7841-4CC2-B4DC-E250160A382F::net9.0::HoldMicroservice.Test.HoldFilterMethod_Tests.GetHoldFilteredAsync_NonFiltered&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::76FE07F5-7841-4CC2-B4DC-E250160A382F::net9.0::HoldMicroservice.Test.HoldFilterMethod_Tests.GetHoldFilteredasync_WithFilter&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

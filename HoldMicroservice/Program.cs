@@ -65,10 +65,10 @@ try
     builder.Services.AddSingleton<IMongoDatabase>(sp =>
         sp.GetRequiredService<IMongoClient>().GetDatabase(databaseName));
 
-
+    
+    builder.Services.AddScoped<IHoldService, HoldService>();
     builder.Services.AddSingleton<IHoldRepository, HoldRepository>();
-    builder.Services.AddSingleton<IHoldService, HoldService>();
-
+    
 //Rabbit services
     builder.Services.AddSingleton(connection);
     builder.Services.AddSingleton<IRabbitMQProducer, RabbitMQProducer>();
