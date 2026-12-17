@@ -13,55 +13,13 @@ using NLog;
 using NLog.Web;
 using RabbitMQ.AMQP.Client;
 using RabbitMQ.AMQP.Client.Impl;
-using System.Text;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
 
 // Fortæller driveren at Guid gemmes i det standardformat 
 BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
 
 var builder = WebApplication.CreateBuilder(args);
 
-// JWT Authentication
-var jwtKey = builder.Configuration["JwtSettings:Key"]
-             ?? throw new InvalidOperationException(
-                 "JwtSettings:Key mangler");
 
-if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
-{
-    throw new InvalidOperationException(
-        "JWT-nøglen skal være mindst 32 bytes");
-}
-
-builder.Services
-    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.MapInboundClaims = false;
-
-        options.TokenValidationParameters =
-            new TokenValidationParameters
-            {
-                ValidateIssuer = true,
-                ValidIssuer = "FitLife.Identity",
-
-                ValidateAudience = true,
-                ValidAudience = "FitLife",
-
-                ValidateLifetime = true,
-                ClockSkew = TimeSpan.Zero,
-
-                ValidateIssuerSigningKey = true,
-                IssuerSigningKey =
-                    new SymmetricSecurityKey(
-                        Encoding.UTF8.GetBytes(jwtKey)),
-
-                RoleClaimType = "role",
-                NameClaimType = "name"
-            };
-    });
-
-builder.Services.AddAuthorization();
 //NLog
 var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings()
     .GetCurrentClassLogger();
@@ -69,11 +27,16 @@ logger.Debug("start min service");
 
 try
 {
-//RabbitMQ connection: Importerer værdier fra appsettings.json
+
+    // RabbitMQ connection: Importerer værdier fra appsettings.json
     ConnectionSettings settings = ConnectionSettingsBuilder.Create()
-        .Uri(new Uri(builder.Configuration["RabbitMQ:BrokerUri"]))
+        .Uri(new Uri(builder.Configuration["RabbitMQ:BrokerUri"]
+                     ?? throw new InvalidOperationException(
+                         "RabbitMQ:BrokerUri mangler i konfigurationen")))
         .ContainerId("tutorial-send")
         .Build();
+
+
 
     IEnvironment environment = AmqpEnvironment.Create(settings);
     IConnection connection = await environment.CreateConnectionAsync();
@@ -181,26 +144,28 @@ try
         await seeder.SeedAsync();
     }
 
-app.UseHttpsRedirection();
-app.UseAuthentication();
-app.UseAuthorization();
-app.MapControllers();
     if (app.Environment.IsDevelopment())
     {
         app.MapOpenApi();
     }
 
     app.UseHttpsRedirection();
+
     app.UseAuthentication();
     app.UseAuthorization();
+
     app.MapControllers();
-    
+
     app.Run();
+
 }
+
 catch (Exception ex)
 {
     logger.Error(ex, "Stopped program because of exception");
+    throw;
 }
+
 finally
 {
     NLog.LogManager.Shutdown();
